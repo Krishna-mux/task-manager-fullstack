@@ -1,65 +1,394 @@
-body {
-    font-family: Arial, sans-serif;
-    background: #f4f4f4;
+/* ================================
+   GLOBAL RESET
+================================ */
+* {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+
+    background:
+        radial-gradient(
+            circle at 85% 15%,
+            #964734 0%,
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 15% 85%,
+            #0FA4AF 0%,
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #003135 0%,
+            #024950 40%,
+            #0FA4AF 70%,
+            #AFDDE5 100%
+        );
+
+    background-attachment: fixed;
+}
+
+/* ================================
+   BACKGROUND ANIMATION
+================================ */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: -1;
+}
+
+body::before {
+    background: #6366f1;
+    top: 5%;
+    left: 5%;
+    animation: floatOne 9s ease-in-out infinite alternate;
+}
+
+body::after {
+    background: #06b6d4;
+    bottom: 5%;
+    right: 5%;
+    animation: floatTwo 11s ease-in-out infinite alternate;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes floatOne {
+    from { transform: translate(0, 0); }
+    to { transform: translate(100px, 70px); }
+}
+
+@keyframes floatTwo {
+    from { transform: translate(0, 0); }
+    to { transform: translate(-100px, -60px); }
+}
+
+/* ================================
+   MAIN CONTAINER
+================================ */
 .container {
-    width: 500px;
-    margin: 60px auto;
-    background: white;
-    padding: 25px;
-    border-radius: 10px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 480px;
+    padding: 35px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.09);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    animation: containerAppear 0.7s ease;
+}
+
+@keyframes containerAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================================
+   HEADINGS
+================================ */
+h1, h2 {
+    color: #ffffff;
+    margin-bottom: 25px;
+    text-align: center;
+    letter-spacing: 0.5px;
 }
 
 h1 {
-    text-align: center;
+    font-size: 30px;
+    font-weight: 700;
 }
 
-.input-section {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 20px;
+h2 {
+    font-size: 23px;
 }
 
-#taskInput {
-    flex: 1;
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
+/* ================================
+   INPUT FIELDS
+================================ */
+input {
+    display: block;
+    width: 100%;
+    padding: 13px 15px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+    outline: none;
+    background: rgba(15, 23, 42, 0.65);
+    color: white;
+    font-size: 14px;
+    transition: 0.3s ease;
 }
 
-#addTaskBtn {
-    padding: 10px 15px;
+input::placeholder {
+    color: #a5b4c8;
+}
+
+input:focus {
+    border-color: #818cf8;
+    box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.2);
+    background: rgba(15, 23, 42, 0.85);
+}
+
+/* ================================
+   BUTTONS
+================================ */
+button {
+    padding: 12px 18px;
     border: none;
-    border-radius: 5px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
     cursor: pointer;
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease,
+                filter 0.25s ease;
 }
 
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(99, 102, 241, 0.35);
+    filter: brightness(1.12);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+/* Signup and Login buttons */
+#signupBtn,
+#loginBtn {
+    width: 100%;
+    margin-bottom: 25px;
+    background-color: red;
+}
+
+/* Add Task button */
+#addTaskBtn {
+    width: 100%;
+    margin-bottom: 20px;
+    background-color: #0FA4AF;
+}
+
+/* Logout button */
+#logoutBtn {
+    display: block;
+    margin: 0 auto 25px;
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+/* ================================
+   TASK INPUT
+================================ */
+#taskInput {
+    margin-bottom: 12px;
+}
+
+/* ================================
+   TASK LIST
+================================ */
 #taskList {
     list-style: none;
-    padding: 0;
+    margin-top: 15px;
+    max-height: 350px;
+    overflow-y: auto;
 }
 
 #taskList li {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 12px;
-    margin-bottom: 10px;
-    border: 1px solid #ddd;
-    border-radius: 5px;
+    padding: 13px;
+    margin-bottom: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    animation: taskAppear 0.35s ease;
+    transition: background 0.25s ease;
+}
+
+#taskList li:hover {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+@keyframes taskAppear {
+    from {
+        opacity: 0;
+        transform: translateX(-12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
 }
 
 #taskList li span {
     flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    color: #f1f5f9;
+    font-size: 14px;
 }
 
-#taskList button {
-    padding: 6px 10px;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
+/* Complete button */
+#taskList li button:first-of-type {
+    background: #059669;
+    padding: 8px 11px;
+    font-size: 12px;
 }
+
+/* Delete button */
+#taskList li button:last-of-type {
+    background: #dc2626;
+    padding: 8px 11px;
+    font-size: 12px;
+}
+
+/* ================================
+   SCROLLBAR
+================================ */
+#taskList::-webkit-scrollbar {
+    width: 5px;
+}
+
+#taskList::-webkit-scrollbar-thumb {
+    background: #818cf8;
+    border-radius: 10px;
+}
+
+/* ================================
+   RESPONSIVE DESIGN
+================================ */
+@media (max-width: 550px) {
+    .container {
+        padding: 25px 18px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    #taskList li {
+        flex-wrap: wrap;
+    }
+}
+
+/* ================================
+   REDUCED MOTION ACCESSIBILITY
+================================ */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Prevent scrolling */
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+/* Center the complete card */
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+}
+
+/* Main card */
+.container {
+    width: 100%;
+    max-width: 380px;
+    max-height: calc(100vh - 24px);
+    padding: 16px 22px;
+    margin: 0;
+    overflow: hidden;
+}
+
+/* Reduce section spacing */
+#signupSection,
+#loginSection {
+    margin: 0;
+    padding: 5px 0;
+}
+
+h2 {
+    font-size: 19px;
+    margin: 5px 0 12px;
+}
+
+input {
+    padding: 9px;
+    margin-bottom: 8px;
+}
+
+button {
+    padding: 9px;
+    margin-top: 3px;
+}
+
+/* Smaller laptop screens */
+@media (max-height: 650px) {
+    .container {
+        padding: 10px 18px;
+    }
+
+    h2 {
+        font-size: 17px;
+        margin: 3px 0 8px;
+    }
+
+    input {
+        padding: 7px;
+        margin-bottom: 5px;
+    }
+
+    button {
+        padding: 7px;
+    }
+}
+
+

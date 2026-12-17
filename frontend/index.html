@@ -1,27 +1,56 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Task Manager</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
     <div class="container">
-        <h1>Task Manager</h1>
+      <div id="signupSection">
+        <h2>Create Account</h2>
+
+        <input type="text" id="signupUsername" placeholder="Enter username" />
+
+        <input type="email" id="signupEmail" placeholder="Enter email" />
 
         <input
-            type="text"
-            id="taskInput"
-            placeholder="Enter a task"
-        >
+          type="password"
+          id="signupPassword"
+          placeholder="Enter password"
+        />
 
-        <button id="addTaskBtn">Add Task</button>
+        <button type="button" id="signupBtn">Sign Up</button>
+      </div>
+
+      <div id="loginSection">
+        <h2>Login</h2>
+
+        <input type="text" id="loginUsername" placeholder="Enter username" />
+
+        <input
+          type="password"
+          id="loginPassword"
+          placeholder="Enter password"
+        />
+
+        <button type="button" id="loginBtn">Login</button>
+      </div>
+
+      <div id="taskSection">
+        <h1>Task Manager</h1>
+
+        <button type="button" id="logoutBtn">Logout</button>
+
+        <input type="text" id="taskInput" placeholder="Enter a task" />
+
+        <button type="button" id="addTaskBtn">Add Task</button>
 
         <ul id="taskList"></ul>
+      </div>
     </div>
 
     <script src="script.js"></script>
-</body>
+  </body>
 </html>
