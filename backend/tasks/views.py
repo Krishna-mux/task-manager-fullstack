@@ -86,33 +86,35 @@ def task_details(request,task_id):
 
 
 ## signup
+
+
 def signup(request):
     if request.method == 'POST':
-# reads the incoming JSON
         body = json.loads(request.body)
 
-# extracts registration details
-        username = body.get('username') 
-        email = body.get('email','')
-        password = body.get("password")
+        username = body.get('username')
+        email = body.get('email')
+        password = body.get('password')
 
-        if not username or not password:
+        if not username or not email or not password:
             return JsonResponse(
-                {"error" : "username and password required"},
+                {"error": "All fields are required"},
                 status=400
             )
-# check for duplicate usernames
-        if User.objects.filter(username=username).exists():
-            return JsonResponse(
-                {"error" : "Username already exists"},
-                status = 400
-            )
-# creates the user
 
+        # Check duplicate email
+        if User.objects.filter(email__iexact=email).exists():
+            return JsonResponse(
+                {"error": "Email already registered"},
+                status=400
+            )
+
+        # Use email as the unique internal username
         user = User.objects.create_user(
-            username=username,
+            username=email,
             email=email,
-            password=password
+            password=password,
+            first_name=username
         )
 
         return JsonResponse(
@@ -133,31 +135,42 @@ def csrf_token(request):
     )
 
 #login
-# @csrf_exempt
 def user_login(request):
+
+    # Allow only POST requests
     if request.method == "POST":
+
+        # Read JSON data sent by frontend
         body = json.loads(request.body)
 
-        username = body.get("username")
+        # Extract email and password
+        email = body.get("email")
         password = body.get("password")
 
+        # Authenticate user using email and password
+        # Email is stored in Django's username field during signup
         user = authenticate(
             request,
-            username=username,
+            username=email,
             password=password
         )
 
+        # Check whether authentication was successful
         if user is not None:
+
+            # Create login session for the authenticated user
             login(request, user)
 
             return JsonResponse({
                 "message": "Login successful"
             })
 
+        # Return error if credentials are incorrect
         return JsonResponse({
-            "error": "Invalid username or password"
+            "error": "Invalid email or password"
         }, status=401)
 
+    # Reject methods other than POST
     return JsonResponse({
         "error": "Method not allowed"
     }, status=405)

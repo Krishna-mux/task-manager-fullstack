@@ -1,4 +1,3 @@
-console.log("SCRIPT STARTED", Date.now());
 // ==========================================
 // 1. DOM ELEMENTS
 // ==========================================
@@ -16,7 +15,8 @@ const signupEmail = document.getElementById('signupEmail');
 const signupPassword = document.getElementById('signupPassword');
 const signupBtn = document.getElementById('signupBtn');
 
-const loginUsername = document.getElementById('loginUsername');
+// Get login email input element
+const loginEmail = document.getElementById('loginEmail');
 const loginPassword = document.getElementById('loginPassword');
 const loginBtn = document.getElementById('loginBtn');
 
@@ -158,7 +158,7 @@ signupBtn.addEventListener('click', () => {
 loginBtn.addEventListener('click', () => {
 
     // Get login form values
-    const username = loginUsername.value;
+    const email = loginEmail.value;
     const password = loginPassword.value;
 
     // Obtain CSRF token before login request
@@ -178,7 +178,7 @@ loginBtn.addEventListener('click', () => {
                 },
 
                 body: JSON.stringify({
-                    username: username,
+                    email: email,                   
                     password: password
                 })
             });
